@@ -1,38 +1,14 @@
-
 function setup() {
-  createCanvas(400, 400);
-  const size = width / 8;
+  createCanvas(200, 200);
+  background(255);
+  noFill();
+  strokeWeight(2);
 
-  // 盤面を描く
+  stroke(255, 100, 100);
+  for (let i = 0; i < 10; i++) {
+    circle(100, 100, 200 - i * 10);
+  }
+
+  stroke(80, 80, 255);
   for (let i = 0; i < 8; i++) {
-    for (let j = 0; j < 8; j++) {
-      if ((i + j) % 2 === 0) {
-        fill(255);
-      } else {
-        fill(130);
-      }
-      rect(i * size, j * size, size, size);
-    }
-  }
-
-  // コマを描く
-  noStroke();
-
-  for (let i = 0; i < 3; i++) {
-    for (let j = 0; j < 8; j++) {
-      if ((i + j) % 2 === 1) {
-        fill(255, 0, 0);
-        circle(j * size + size / 2, i * size + size / 2, size * 0.82);
-      }
-    }
-  }
-
-  for (let i = 5; i < 8; i++) {
-    for (let j = 0; j < 8; j++) {
-      if ((i + j) % 2 === 1) {
-        fill(0);
-        circle(j * size + size / 2, i * size + size / 2, size * 0.82);
-      }
-    }
-  }
-}
+    circle(100, 100, 100-i*10)
