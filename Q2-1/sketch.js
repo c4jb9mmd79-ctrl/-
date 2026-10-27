@@ -1,8 +1,18 @@
-// 小手調べ
-function setup(){
-  createCanvas(100, 100);
+function setup() {
+  createCanvas(200, 200);
+  background(255);
   noFill();
-  for(let i = 0; i < 10; i++){
-    // BLANK[1] 条件分岐を使って、前半は赤、後半は青で円を描こう
+  strokeWeight(2);
+
+  // 赤い円を5本
+  stroke(255, 0, 0);
+  for (let i = 0; i < 5; i++) {
+    circle(100, 100, 200 - i * 20);
+  }
+
+  // 青い円を5本
+  stroke(0, 0, 255);
+  for (let i = 0; i < 5; i++) {
+    circle(100, 100, 100 - i * 20);
   }
 }
