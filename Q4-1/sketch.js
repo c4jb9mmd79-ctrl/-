@@ -1,49 +1,78 @@
-// 配列の平均・最大・最小を求め、棒グラフを描く
-function setup(){
-  createCanvas(400, 400);
+
+function setup() {
+  createCanvas(200, 200);
   background(240);
 
   // 配列をランダムに初期化する
-  const scores = [];
-  for(let i = 0; i < 10; i++){
-    scores[i] = random(60, 100); // 60以上100未満のランダムな数を代入
+  let scores = [];
+  for (let i = 0; i < 10; i++) {
+    scores[i] = random(60, 100);
   }
+
   console.log(scores);
 
-  // 合計を計算する
-  let sum = 0;
-  for(let i = 0; i < scores.length; i++){
-    sum += scores[i];
-  }
-  console.log(sum);
+  // 合計・最大値・最小値を求める
+  let total = 0;
+  let maxValue = scores[0];
+  let minValue = scores[0];
 
-  // ここから平均・最大・最小を求めます
-  let average, largest, smallest;
-  // BLANK[1]　平均値（ヒント average = 合計 / 配列の長さ）
+  for (let i = 0; i < scores.length; i++) {
+    total += scores[i];
 
-  largest = 0;
-  for(let i = 0; i < scores.length; i++){
-    // BLANK[2]　ヒント：今までの最大値 largest と scores[i] を比較する
-  }
+    if (scores[i] > maxValue) {
+      maxValue = scores[i];
+    }
 
-  smallest = 100;
-  for(let i = 0; i < scores.length; i++){
-    // BLANK[3]　ヒント：最小値とだいたい同じ
+    if (scores[i] < minValue) {
+      minValue = scores[i];
+    }
   }
 
-  // ここから棒グラフを描いていきます。まずは背景に横線をn本引く
+  // 平均値を求める
+  let average = total / scores.length;
+
+  console.log("最大値：" + maxValue);
+  console.log("最小値：" + minValue);
+  console.log("平均値：" + average);
+
+  // 背景に横線を10本引く
   const n = 10;
-  for(let i = 0; i < n; i++){ line(0, height * i / n, width, height * i / n); }
-  
+
+  stroke(0);
+  strokeWeight(1);
+
+  for (let i = 0; i < n; i++) {
+    line(0, height * i / n, width, height * i / n);
+  }
+
+  // 棒グラフを描く
   noStroke();
 
-  for(let i = 0; i < scores.length; i++){
-    const dx = width / scores.length;
-    const h = height * scores[i] / 100;
-    // BLANK[4] 最大値・最小値の色を変えましょう
-    rect(i * dx + 2, height - h, dx - 4, h);
-    fill(0);
+  for (let i = 0; i < scores.length; i++) {
+
+    // 最大値は赤
+    if (scores[i] == maxValue) {
+      fill(255, 0, 0);
+    }
+    // 最小値は青
+    else if (scores[i] == minValue) {
+      fill(0, 0, 255);
+    }
+    // その他は灰色
+    else {
+      fill(150);
+    }
+
+    let barHeight = scores[i] * 1.5;
+
+    rect(i * 20 + 4, height - barHeight, 12, barHeight);
   }
 
-  // BLANK[5] 平均点の線を引きます
+  // 平均値の線を緑色で引く
+  stroke(0, 200, 0);
+  strokeWeight(2);
+
+  let averageY = height - average * 1.5;
+
+  line(0, averageY, width, averageY);
 }
