@@ -1,20 +1,41 @@
-// 心臓の鼓動のようなアニメーション
-const cycle = 100; // 1周期のフレーム数
-let count; // 何フレーム目か
 
-function setup(){
-  createCanvas(200, 200);
-  count = 0;
+let size = 100;
+let growing = true;
+let speed = 0.5;
+
+function setup() {
+  createCanvas(400, 400);
 }
 
-function draw(){
-  background(160, 192, 255);
-  
-  let speed = 1; // アニメーションの速さ
-  // BLANK[2]
-  count = (count + speed) % cycle;
+function draw() {
+  background(160, 190, 245);
 
-  let size = 50;
-  // BLANK[1] 1周期の前半は size が大きくなり、後半は小さくなる
-  ellipse(width / 2, height / 2, size);
+  // キーを押すと鼓動が速くなる
+  if (keyIsPressed) {
+    speed = 2;
+  } else {
+    speed = 0.5;
+  }
+
+  // 円の大きさを変える
+  if (growing) {
+    size += speed;
+  } else {
+    size -= speed;
+  }
+
+  // 大きくなる・小さくなるを切り替える
+  if (size >= 110) {
+    growing = false;
+  }
+
+  if (size <= 100) {
+    growing = true;
+  }
+
+  // 白い円と黒い輪郭
+  fill(255);
+  stroke(0);
+  strokeWeight(2);
+  ellipse(200, 200, size, size);
 }
